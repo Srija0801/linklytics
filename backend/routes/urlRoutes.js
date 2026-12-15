@@ -5,6 +5,8 @@ const { rateLimit } = require("express-rate-limit");
 const {
   createShortUrl,
   redirectUrl,
+  getMyUrls,
+  getUrlAnalytics,
 } = require("../controllers/urlController");
 
 const protect = require("../middleware/authMiddleware");
@@ -25,7 +27,14 @@ const createUrlLimiter = rateLimit({
 // Protected URL creation
 router.post("/", protect, createUrlLimiter, createShortUrl);
 
+router.get("/", protect, getMyUrls);
+
+// Protected URL analytics
+router.get("/:shortCode/analytics", protect, getUrlAnalytics);
+
 // Public URL redirection
 router.get("/:shortCode", redirectUrl);
+
+
 
 module.exports = router;
