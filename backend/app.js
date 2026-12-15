@@ -3,6 +3,8 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const authRoutes = require("./routes/authRoutes");
+const urlRoutes = require("./routes/urlRoutes");
+const { redirectUrl } = require("./controllers/urlController");
 
 const app = express();
 
@@ -21,6 +23,7 @@ app.use(
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
+app.use("/api/urls", urlRoutes);
 
 // Health check route
 app.get("/api/health", (req, res) => {
@@ -29,5 +32,8 @@ app.get("/api/health", (req, res) => {
     message: "Linklytics API is running",
   });
 });
+
+
+app.get("/:shortCode", redirectUrl);
 
 module.exports = app;
