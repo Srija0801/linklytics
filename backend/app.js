@@ -2,6 +2,7 @@
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
@@ -18,6 +19,8 @@ app.use(
 
 // Parse incoming JSON
 app.use(express.json());
+
+app.use("/api/auth", authRoutes);
 
 // Health check route
 app.get("/api/health", (req, res) => {
