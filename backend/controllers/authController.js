@@ -61,13 +61,21 @@ const registerUser = async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("Registration error:", error);
+  console.error("Registration error:", error);
 
-    return res.status(500).json({
+  // Handle duplicate email errors from MongoDB
+  if (error.code === 11000) {
+    return res.status(409).json({
       success: false,
-      message: "Internal server error",
+      message: "Email is already registered",
     });
   }
+
+  return res.status(500).json({
+    success: false,
+    message: "Internal server error",
+  });
+}
 };
 
 
@@ -110,10 +118,11 @@ const loginUser = async (req, res) => {
     }
 
     // 4. Generate JWT
-    const token = jwt.sign(
-      { userId: user._id },
-      process.env.JWT_SECRET,
-      { expiresIn: "7d" }
+    const token = jwt.sign( { userId: user._id },process.env.JWT_SECRET,
+       {
+          expiresIn: process.env.JWT_EXPIRES_IN || "1d",
+          algorithm: "HS256",
+       }
     );
 
     

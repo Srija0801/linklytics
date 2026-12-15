@@ -15,9 +15,12 @@ const registerSchema = z.object({
     .toLowerCase(),
 
   password: z
-    .string()
-    .min(8, "Password must contain at least 8 characters")
-    .max(64, "Password cannot exceed 64 characters"),
+  .string()
+  .min(8, "Password must contain at least 8 characters")
+  .refine(
+    (value) => Buffer.byteLength(value, "utf8") <= 72,
+    "Password cannot exceed 72 UTF-8 bytes"
+  ),
 });
 
 const loginSchema = z.object({
@@ -28,8 +31,12 @@ const loginSchema = z.object({
     .toLowerCase(),
 
   password: z
-    .string()
-    .min(1, "Password is required"),
+  .string()
+  .min(1, "Password is required")
+  .refine(
+    (value) => Buffer.byteLength(value, "utf8") <= 72,
+    "Password cannot exceed 72 UTF-8 bytes"
+  ),
 });
 
 module.exports = {
