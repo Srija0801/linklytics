@@ -4,12 +4,17 @@ process.env.JWT_SECRET = "test-only-secret-key-at-least-32-characters";
 process.env.JWT_EXPIRES_IN = "1d";
 const mongoose = require("mongoose");
 const os = require("os");
-const { MongoMemoryServer } = require("mongodb-memory-server");
+const { MongoMemoryReplSet } = require("mongodb-memory-server");
 
 
 let mongoServer;
 beforeAll(async () => {
-  mongoServer = await MongoMemoryServer.create();
+  mongoServer = await MongoMemoryReplSet.create({
+  replSet: {
+    count: 1,
+    storageEngine: "wiredTiger",
+  },
+});
 
   await mongoose.connect(mongoServer.getUri(), {
   runtimeAdapters: {

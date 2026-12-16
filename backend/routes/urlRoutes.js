@@ -7,6 +7,7 @@ const {
   redirectUrl,
   getMyUrls,
   getUrlAnalytics,
+  deleteShortUrl,
 } = require("../controllers/urlController");
 
 const protect = require("../middleware/authMiddleware");
@@ -28,6 +29,8 @@ const createUrlLimiter = rateLimit({
 router.post("/", protect, createUrlLimiter, createShortUrl);
 
 router.get("/", protect, getMyUrls);
+
+router.delete("/:shortCode", protect, deleteShortUrl);
 
 // Protected URL analytics
 router.get("/:shortCode/analytics", protect, getUrlAnalytics);

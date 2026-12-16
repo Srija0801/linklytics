@@ -1,5 +1,6 @@
 
 const request = require("supertest");
+const jwt = require("jsonwebtoken");
 const app = require("../app");
 
 describe("Authentication API", () => {
@@ -107,4 +108,34 @@ test("GET /api/auth/me - should reject requests without token", async () => {
     expect(response.statusCode).toBe(401);
     expect(response.body.success).toBe(false);
   });
+
+
+test("GET /api/auth/me - should reject an invalid token", async () => {
+  const response = await request(app)
+    .get("/api/auth/me")
+    .set("Authorization", "Bearer invalid.token.value");
+
+  expect(response.statusCode).toBe(401);
+  expect(response.body.success).toBe(false);
+});
+
+
+test("GET /api/auth/me - should reject an expired token", async () => {
+  const expiredToken = jwt.sign(
+    { userId: "507f1f77bcf86cd799439011" },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: "-1s",
+      algorithm: "HS256",
+    }
+  );
+
+  const response = await request(app)
+    .get("/api/auth/me")
+    .set("Authorization", `Bearer ${expiredToken}`);
+
+  expect(response.statusCode).toBe(401);
+  expect(response.body.success).toBe(false);
+});
+
 });
