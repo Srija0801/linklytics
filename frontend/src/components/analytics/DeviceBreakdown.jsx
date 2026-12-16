@@ -47,6 +47,9 @@ function DeviceBreakdown({ devices }) {
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
+                  isAnimationActive={true}
+                  animationDuration={1000}
+                  animationEasing="ease-out"
                   data={devices}
                   dataKey="clicks"
                   nameKey="name"

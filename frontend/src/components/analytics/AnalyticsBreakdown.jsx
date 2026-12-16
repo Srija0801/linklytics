@@ -15,7 +15,7 @@ function AnalyticsBreakdown({
   referrers,
 }) {
   return (
-    <div className="analytics-grid">
+    <>
       {/* Browser statistics */}
       <section className="analytics-chart-card">
         <div className="section-heading">
@@ -56,6 +56,9 @@ function AnalyticsBreakdown({
                   dataKey="clicks"
                   fill="#7550e8"
                   radius={[0, 5, 5, 0]}
+                  isAnimationActive={true}
+                  animationDuration={1000}
+                  animationEasing="ease-out"
                 />
               </BarChart>
             </ResponsiveContainer>
@@ -118,7 +121,7 @@ function AnalyticsBreakdown({
           </div>
         )}
       </section>
-    </div>
+    </>
   );
 }
 

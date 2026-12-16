@@ -45,13 +45,16 @@ function ClicksOverTimeChart({ timeline }) {
               <Tooltip />
 
               <Line
-                type="monotone"
-                dataKey="clicks"
-                stroke="#7550e8"
-                strokeWidth={3}
-                dot={{ r: 4 }}
-                activeDot={{ r: 6 }}
-              />
+  type="monotone"
+  dataKey="clicks"
+  stroke="#7550e8"
+  strokeWidth={3}
+  dot={{ r: 4, fill: "#7550e8" }}
+  activeDot={{ r: 7 }}
+  isAnimationActive={true}
+  animationDuration={1200}
+  animationEasing="ease-out"
+/>
             </LineChart>
           </ResponsiveContainer>
         </div>

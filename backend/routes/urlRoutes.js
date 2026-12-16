@@ -4,7 +4,6 @@ const { rateLimit } = require("express-rate-limit");
 
 const {
   createShortUrl,
-  redirectUrl,
   getMyUrls,
   getUrlAnalytics,
   deleteShortUrl,
@@ -35,8 +34,7 @@ router.delete("/:shortCode", protect, deleteShortUrl);
 // Protected URL analytics
 router.get("/:shortCode/analytics", protect, getUrlAnalytics);
 
-// Public URL redirection
-router.get("/:shortCode", redirectUrl);
+
 
 
 
