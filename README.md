@@ -94,7 +94,7 @@ frontend/src/
 ├── components/
 ├── context/
 ├── pages/
-├── styles/
+├
 ├── App.jsx
 ├── App.css
 └── main.jsx
@@ -106,7 +106,6 @@ frontend/src/
 - `components/` – Reusable UI components.
 - `context/` – Authentication state management.
 - `pages/` – Login, registration, dashboard, and analytics pages.
-- `styles/` – Organized application stylesheets.
 
 ## Installation and Setup
 
